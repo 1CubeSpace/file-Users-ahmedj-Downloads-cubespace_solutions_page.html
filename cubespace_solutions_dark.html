@@ -1,0 +1,141 @@
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,serif;background:#000;color:#fff}
+.hero{padding:3rem 1.5rem 2.5rem;text-align:center;border-bottom:0.5px solid rgba(255,255,255,.1)}
+.logo-mark{display:flex;justify-content:center;margin-bottom:1.25rem}
+.logo-svg{width:52px;height:52px;opacity:.95}
+.hero-tag{display:inline-block;border:0.5px solid rgba(255,255,255,.25);color:rgba(255,255,255,.6);font-family:sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:1rem}
+.hero h1{font-size:26px;font-weight:400;color:#fff;line-height:1.35;margin-bottom:.75rem;letter-spacing:.01em}
+.hero p{font-size:14px;color:rgba(255,255,255,.55);max-width:500px;margin:0 auto;line-height:1.8;font-family:sans-serif}
+.filters{display:flex;gap:8px;padding:1.25rem 1.5rem;flex-wrap:wrap;border-bottom:0.5px solid rgba(255,255,255,.08)}
+.filter-btn{background:transparent;border:0.5px solid rgba(255,255,255,.18);border-radius:20px;padding:5px 14px;font-size:11px;font-family:sans-serif;color:rgba(255,255,255,.5);cursor:pointer;transition:all .15s;letter-spacing:.04em}
+.filter-btn:hover{border-color:rgba(255,255,255,.4);color:rgba(255,255,255,.85)}
+.filter-btn.on{border-color:#fff;color:#fff;background:rgba(255,255,255,.07)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1px;background:rgba(255,255,255,.08)}
+.card{background:#000;cursor:pointer;transition:background .15s;overflow:hidden}
+.card:hover{background:#0d0d0d}
+.card.active{background:#0d0d0d;outline:1px solid rgba(255,255,255,.3)}
+.card-img{height:150px;background-size:cover;background-position:center;position:relative}
+.card-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 30%,rgba(0,0,0,.75) 100%)}
+.card-badge{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);font-size:9px;font-family:sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:3px;border:0.5px solid rgba(255,255,255,.2)}
+.card-body{padding:16px}
+.card-title{font-size:14px;font-weight:400;color:#fff;margin-bottom:6px;letter-spacing:.01em}
+.card-desc{font-size:12px;color:rgba(255,255,255,.45);line-height:1.65;font-family:sans-serif}
+.card-footer{padding:10px 16px;border-top:0.5px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between}
+.card-tag{font-size:10px;color:rgba(255,255,255,.3);font-family:sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.card-arrow{font-size:16px;color:rgba(255,255,255,.3)}
+.detail{background:#0a0a0a;border-top:0.5px solid rgba(255,255,255,.1);border-bottom:0.5px solid rgba(255,255,255,.1);padding:1.5rem;display:none}
+.detail.show{display:block}
+.detail h3{font-size:18px;font-weight:400;color:#fff;margin-bottom:.5rem}
+.detail p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:1.25rem;font-family:sans-serif}
+.detail-features{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:1.25rem}
+.feat{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.65);font-family:sans-serif}
+.feat-dot{width:5px;height:5px;border-radius:50%;background:#fff;flex-shrink:0;opacity:.6}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.cta-btn{background:#fff;color:#000;border:none;border-radius:6px;padding:8px 18px;font-size:12px;font-family:sans-serif;letter-spacing:.04em;cursor:pointer}
+.cta-btn.sec{background:transparent;color:rgba(255,255,255,.7);border:0.5px solid rgba(255,255,255,.25)}
+.bottom-cta{text-align:center;padding:2.5rem 1.5rem;border-top:0.5px solid rgba(255,255,255,.08)}
+.bottom-cta h2{font-size:20px;font-weight:400;color:#fff;margin-bottom:.5rem}
+.bottom-cta p{font-size:13px;color:rgba(255,255,255,.45);margin-bottom:1.5rem;font-family:sans-serif}
+.contact-chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chip{border:0.5px solid rgba(255,255,255,.15);border-radius:8px;padding:8px 18px;font-size:13px;color:rgba(255,255,255,.8);font-family:sans-serif}
+.chip span{color:rgba(255,255,255,.35);font-size:10px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+</style>
+
+<div class="hero">
+  <div class="logo-mark">
+    <svg class="logo-svg" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="6" width="10" height="10" fill="white"/>
+      <rect x="26" y="6" width="10" height="10" fill="white" opacity=".4"/>
+      <rect x="6" y="16" width="10" height="10" fill="white" opacity=".6"/>
+      <rect x="18" y="16" width="10" height="10" fill="white"/>
+      <rect x="30" y="16" width="10" height="10" fill="white" opacity=".5"/>
+      <rect x="14" y="26" width="10" height="10" fill="white"/>
+      <rect x="26" y="26" width="10" height="10" fill="white" opacity=".45"/>
+      <rect x="6" y="36" width="10" height="10" fill="white" opacity=".55"/>
+      <rect x="18" y="36" width="10" height="10" fill="white"/>
+      <rect x="30" y="36" width="10" height="10" fill="white" opacity=".4"/>
+      <path d="M36 4 Q52 18 48 36" stroke="white" stroke-width="1.2" fill="none" opacity=".5"/>
+    </svg>
+  </div>
+  <div class="hero-tag">Our solutions</div>
+  <h1>Virtual twins for every industry</h1>
+  <p style="margin-top:.5rem">We transform physical spaces into immersive 3D experiences — boosting trust, engagement, and conversions across 17 sectors.</p>
+</div>
+
+<div class="filters" id="filters">
+  <button class="filter-btn on" data-cat="all">All sectors</button>
+  <button class="filter-btn" data-cat="commercial">Commercial</button>
+  <button class="filter-btn" data-cat="infrastructure">Infrastructure</button>
+  <button class="filter-btn" data-cat="lifestyle">Lifestyle</button>
+  <button class="filter-btn" data-cat="government">Government</button>
+</div>
+
+<div class="grid" id="grid"></div>
+<div class="detail" id="detail"></div>
+
+<div class="bottom-cta">
+  <h2>Ready to go digital?</h2>
+  <p>Quick setup · Minimal disruption · Maximum impact</p>
+  <div class="contact-chips">
+    <div class="chip"><span>Call</span>050 253 0091</div>
+    <div class="chip"><span>Email</span>info@cubespace.ae</div>
+  </div>
+</div>
+
+<script>
+const P="https://images.unsplash.com/photo-";
+const sectors=[
+  {name:"Data Centers",cat:"infrastructure",desc:"Showcase server rooms to remote stakeholders without physical access.",img:"1558494949-ef010cbdcc31",features:["Remote facility tours","Stakeholder presentations","Infrastructure visualization","Security walkthroughs"]},
+  {name:"Government & Smart Cities",cat:"government",desc:"Immersive walkthroughs of civic spaces and public infrastructure.",img:"1477959858617-67f85cf4f1df",features:["Public space previews","Command centre tours","Smart city showcases","Citizen engagement"]},
+  {name:"Airports",cat:"infrastructure",desc:"Help passengers pre-navigate terminals and lounges before arrival.",img:"1436491865332-7a61a109cc05",features:["Terminal navigation","Lounge previews","Retail zone mapping","Wayfinding integration"]},
+  {name:"Education & Training",cat:"government",desc:"Virtual campus tours that drive enrolment and reduce hesitation.",img:"1580582932707-520aed937b7b",features:["Campus walkthroughs","Lab & facility tours","Virtual open days","Student orientation"]},
+  {name:"Healthcare & Biomedical",cat:"lifestyle",desc:"Ease patient anxiety with pre-visit clinic and hospital tours.",img:"1519494026892-80bbd2d6fd0d",features:["Patient pre-visit tours","Clinic showcases","Staff orientation","Compliance walkthroughs"]},
+  {name:"Fitness & Wellness",cat:"lifestyle",desc:"Show gym floors and studios to boost membership sign-ups.",img:"1534438327276-14e5300c3a48",features:["Gym floor showcase","Studio previews","Membership conversion","Equipment tours"]},
+  {name:"Tourism & Culture",cat:"lifestyle",desc:"Drive global ticket sales with virtual museum and heritage previews.",img:"1539037116277-4db20889f2d4",features:["Museum virtual tours","Heritage previews","Cultural event spaces","Global audience reach"]},
+  {name:"Hospitality & Restaurants",cat:"commercial",desc:"Let diners explore ambiance before booking — boosting reservations.",img:"1414235077428-338989a2e8c0",features:["Dining room showcase","Private event spaces","Reservation links","Google Maps integration"]},
+  {name:"Retail & Commercial",cat:"commercial",desc:"Attract tenants with immersive looks at store layouts and mall corridors.",img:"1555529669-e69e7aa0ba9a",features:["Store layout showcase","Mall corridor tours","Tenant attraction","Leasing support"]},
+  {name:"Residential & Real Estate",cat:"commercial",desc:"24/7 virtual property tours that qualify leads before site visits.",img:"1560518883-ce09059eeffa",features:["24/7 property tours","Off-plan visualization","Buyer qualification","Agent efficiency"]},
+  {name:"Factories & Industrial",cat:"infrastructure",desc:"Remote audits and safety orientations without physical access.",img:"1504917595217-d4dc5ebe6122",features:["Remote audits","Safety orientations","Supplier onboarding","Production tours"]},
+  {name:"Oil & Gas",cat:"infrastructure",desc:"Virtual site inductions and remote inspections of rigs and refineries.",img:"1518709268805-4e9042af9f23",features:["Rig & refinery tours","Remote inspections","Safety inductions","Regulatory walkthroughs"]},
+  {name:"Maritime & Ports",cat:"infrastructure",desc:"Digital walkthroughs of port facilities and warehouse areas.",img:"1494587351196-bbf5f29cff42",features:["Port facility tours","Warehouse visualization","Logistics access","Berthing previews"]},
+  {name:"Office & Mixed-Use",cat:"commercial",desc:"Help tenants explore workspaces and amenities before signing.",img:"1497366216548-37526070297c",features:["Workspace previews","Amenity showcases","Tenant attraction","Lease conversion"]},
+  {name:"Automotive Showrooms",cat:"commercial",desc:"Virtual showroom browsing that drives qualified in-person visits.",img:"1492144534655-ae79c964c9d7",features:["Showroom floor tour","Vehicle exploration","Lead qualification","Dealer support"]},
+];
+
+let active=null,activeCat="all";
+
+function build(){
+  const grid=document.getElementById("grid");
+  grid.innerHTML="";
+  sectors.filter(s=>activeCat==="all"||s.cat===activeCat).forEach(s=>{
+    const c=document.createElement("div");
+    c.className="card"+(active===s.name?" active":"");
+    c.innerHTML=`<div class="card-img" style="background-image:url('${P+s.img}?w=500&q=80')"><div class="card-img-overlay"></div><div class="card-badge">${s.cat}</div></div><div class="card-body"><div class="card-title">${s.name}</div><div class="card-desc">${s.desc}</div></div><div class="card-footer"><span class="card-tag">Virtual twin</span><span class="card-arrow">›</span></div>`;
+    c.onclick=()=>toggle(s);
+    grid.appendChild(c);
+  });
+}
+
+function toggle(s){
+  const d=document.getElementById("detail");
+  if(active===s.name){active=null;d.className="detail";build();return;}
+  active=s.name;
+  d.className="detail show";
+  d.innerHTML=`<h3>${s.name}</h3><p>${s.desc}</p><div class="detail-features">${s.features.map(f=>`<div class="feat"><div class="feat-dot"></div>${f}</div>`).join("")}</div><div class="cta-row"><button class="cta-btn">Draft proposal</button><button class="cta-btn sec">Learn more</button></div>`;
+  build();
+  d.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+document.getElementById("filters").addEventListener("click",e=>{
+  const b=e.target.closest(".filter-btn");
+  if(!b)return;
+  activeCat=b.dataset.cat;active=null;
+  document.getElementById("detail").className="detail";
+  document.querySelectorAll(".filter-btn").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");
+  build();
+});
+
+build();
+</script>
